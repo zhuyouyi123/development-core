@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * Mysql属性
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年07月18日
  */
 @Getter

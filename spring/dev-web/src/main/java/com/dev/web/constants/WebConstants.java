@@ -3,7 +3,7 @@ package com.dev.web.constants;
 /**
  * Web常量
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年03月03日
  */
 public class WebConstants {

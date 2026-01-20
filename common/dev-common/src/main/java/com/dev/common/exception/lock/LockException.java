@@ -3,7 +3,7 @@ package com.dev.common.exception.lock;
 /**
  * 锁异常
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年10月09日
  */
 public class LockException extends RuntimeException {

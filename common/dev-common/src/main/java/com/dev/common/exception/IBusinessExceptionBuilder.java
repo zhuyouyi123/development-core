@@ -3,7 +3,7 @@ package com.dev.common.exception;
 /**
  * 业务异常构造器
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年02月24日
  */
 public interface IBusinessExceptionBuilder {

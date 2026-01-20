@@ -6,7 +6,7 @@ import org.apache.commons.lang3.StringUtils;
 /**
  * 业务异常
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年02月24日
  */
 public class BusinessException extends RuntimeException {

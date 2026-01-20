@@ -6,7 +6,7 @@ import lombok.EqualsAndHashCode;
 /**
  * 基础分页DTO
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年03月03日
  */
 @Data

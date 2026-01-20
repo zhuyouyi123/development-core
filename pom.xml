@@ -16,6 +16,8 @@
         <module>spring/dev-db-starter</module>
         <module>spring/dev-context</module>
         <module>tools/dev-mybatis</module>
+        <module>spring/dev-mqtt-client-starter</module>
+        <module>tools/dev-mqtt-client</module>
     </modules>
 
     <properties>
@@ -28,6 +30,7 @@
         <!-- 工具类 -->
         <lombok.version>1.18.32</lombok.version>
         <fastjson2.version>2.0.54</fastjson2.version>
+        <fastjson.version>1.2.83</fastjson.version>
         <guava.version>30.0-jre</guava.version>
         <slf4j.version>1.7.26</slf4j.version>
         <commons.lang3.version>3.12.0</commons.lang3.version>
@@ -91,6 +94,18 @@
             <dependency>
                 <groupId>com.development</groupId>
                 <artifactId>dev-web</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.development</groupId>
+                <artifactId>dev-mqtt-client</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.development</groupId>
+                <artifactId>dev-mqtt-client-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
@@ -208,10 +223,17 @@
             </dependency>
 
             <!-- fastjson -->
+<!--            <dependency>-->
+<!--                <groupId>com.alibaba.fastjson2</groupId>-->
+<!--                <artifactId>fastjson2</artifactId>-->
+<!--                <version>${fastjson2.version}</version>-->
+<!--            </dependency>-->
+
+            <!-- fastjson -->
             <dependency>
-                <groupId>com.alibaba.fastjson2</groupId>
-                <artifactId>fastjson2</artifactId>
-                <version>${fastjson2.version}</version>
+                <groupId>com.alibaba</groupId>
+                <artifactId>fastjson</artifactId>
+                <version>${fastjson.version}</version>
             </dependency>
 
             <!-- guava -->
@@ -338,6 +360,49 @@
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-core</artifactId>
                 <version>5.8.26</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.hivemq</groupId>
+                <artifactId>hivemq-mqtt-client</artifactId>
+                <version>${hivemq.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>io.netty</groupId>
+                        <artifactId>netty-buffer</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>io.netty</groupId>
+                        <artifactId>netty-codec</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>io.netty</groupId>
+                        <artifactId>netty-common</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>io.netty</groupId>
+                        <artifactId>netty-handler</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>io.netty</groupId>
+                        <artifactId>netty-transport</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
+            <!-- 提供 jakarta.annotation.PostConstruct 注解（兼容 Java 9+、Spring Boot 3.x） -->
+            <dependency>
+                <groupId>jakarta.annotation</groupId>
+                <artifactId>jakarta.annotation-api</artifactId>
+                <version>2.1.1</version>
+                <scope>compile</scope>
+            </dependency>
+
+            <!-- 核心修复：添加 Netty 依赖（HiveMQ 必需） -->
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-all</artifactId>
+                <version>${netty.all.version}</version> <!-- 适配 HiveMQ 1.2.2 的稳定版本 -->
             </dependency>
         </dependencies>
     </dependencyManagement>

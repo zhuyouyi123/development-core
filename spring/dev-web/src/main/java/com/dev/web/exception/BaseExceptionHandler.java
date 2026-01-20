@@ -30,7 +30,7 @@ import java.util.stream.Collectors;
 /**
  * 基础异常处理器
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年02月24日
  */
 @Slf4j

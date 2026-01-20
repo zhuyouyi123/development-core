@@ -3,7 +3,7 @@ package com.dev.common.holder;
 /**
  * 请求Body Holder
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2023年04月17日
  */
 public class RequestBodyHolder {

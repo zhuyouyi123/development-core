@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 /**
  * 基础DTO
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年02月24日
  */
 public class BaseDTO {

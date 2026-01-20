@@ -3,7 +3,7 @@ package com.dev.common.exception.lock;
 /**
  * 获取锁异常
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年10月10日
  */
 public class AcquireLockException extends LockException {

@@ -7,7 +7,7 @@ import lombok.Setter;
  * <p>
  * mongodb仓储层专用
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年10月28日
  */
 public class BaseVO {

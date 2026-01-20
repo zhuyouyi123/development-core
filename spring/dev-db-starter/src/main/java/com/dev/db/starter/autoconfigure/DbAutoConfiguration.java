@@ -51,7 +51,7 @@ import java.util.stream.Collectors;
 /**
  * Mysql自动配置
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年07月18日
  */
 @Slf4j

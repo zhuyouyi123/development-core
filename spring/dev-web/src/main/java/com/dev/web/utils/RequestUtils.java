@@ -10,7 +10,7 @@ import java.util.Arrays;
 /**
  * 请求工具类
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年03月03日
  */
 public class RequestUtils {

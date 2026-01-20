@@ -8,7 +8,7 @@ import com.dev.common.exception.IBusinessExceptionBuilder;
 /**
  * 通用错误
  *
- * @author mjshine
+ * @author zhuyouyi
  * @date 2022年02月24日
  */
 public enum CommonError implements IBusinessExceptionBuilder {
