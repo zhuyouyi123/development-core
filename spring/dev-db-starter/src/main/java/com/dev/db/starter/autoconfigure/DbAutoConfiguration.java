@@ -13,6 +13,8 @@ import com.dev.mybatis.plugins.CustomPaginationInnerInterceptor;
 import com.dev.db.starter.properties.MysqlProperties;
 import com.github.pagehelper.PageInterceptor;
 import com.mysql.cj.jdbc.MysqlXADataSource;
+import jakarta.transaction.TransactionManager;
+import jakarta.transaction.UserTransaction;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionTemplate;
@@ -43,8 +45,6 @@ import org.springframework.util.StringUtils;
 
 
 import javax.sql.DataSource;
-import javax.transaction.TransactionManager;
-import javax.transaction.UserTransaction;
 import java.util.*;
 import java.util.stream.Collectors;
 
