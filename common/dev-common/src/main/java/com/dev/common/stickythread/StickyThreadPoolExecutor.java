@@ -26,18 +26,18 @@ public class StickyThreadPoolExecutor {
 
     public static List<StickyThreadPoolExecutor> allThreadPools = new CopyOnWriteArrayList<>();
 
-    private ThreadPoolExecutor[] threadPoolExecutors;
+    private final ThreadPoolExecutor[] threadPoolExecutors;
     private String threadPoolName;
 
-    private ThreadPoolTimeMonitor threadPoolTimeMonitor = new ThreadPoolTimeMonitor();
-    private ThreadPoolStatisticsMonitor summaryMonitor;
-    private ThreadPoolStatisticsMonitor periodMonitor;
+    private final ThreadPoolTimeMonitor threadPoolTimeMonitor = new ThreadPoolTimeMonitor();
+    private final ThreadPoolStatisticsMonitor summaryMonitor;
+    private final ThreadPoolStatisticsMonitor periodMonitor;
 
     private StickyThreadChooser stickyThreadChooser = new MurMurHash3StickyThreadChooser();
 
     private static final String LS = System.getProperty("line.separator");
-    private Map<ExecutorService, AtomicLong> threadPoolExecutorWorkTimeMap = new ConcurrentHashMap<>();
-    private Map<ExecutorService, AtomicLong> threadPoolExecutorWorkCountMap = new ConcurrentHashMap<>();
+    private final Map<ExecutorService, AtomicLong> threadPoolExecutorWorkTimeMap = new ConcurrentHashMap<>();
+    private final Map<ExecutorService, AtomicLong> threadPoolExecutorWorkCountMap = new ConcurrentHashMap<>();
 
     private static final ScheduledThreadPoolExecutor REPORT_TASK_THREAD_POOL = new ScheduledThreadPoolExecutor(1, new ThreadFactory() {
         @Override
@@ -319,7 +319,7 @@ public class StickyThreadPoolExecutor {
     public static class StickyThreadFactory implements ThreadFactory {
         private final ThreadGroup group;
         private final AtomicInteger threadNumber = new AtomicInteger(1);
-        private String namePrefix;
+        private final String namePrefix;
 
         public StickyThreadFactory(String namePrefix) {
             SecurityManager s = System.getSecurityManager();
@@ -363,8 +363,8 @@ public class StickyThreadPoolExecutor {
     //================reject handler===============
     private static abstract class MyRejectedExecutionHandler implements RejectedExecutionHandler{
         private boolean logWhenTaskSubmitFailed = true;
-        private AtomicLong rejectedCount = new AtomicLong();
-        private AtomicLong discardedCount = new AtomicLong();
+        private final AtomicLong rejectedCount = new AtomicLong();
+        private final AtomicLong discardedCount = new AtomicLong();
 
         @Override
         public void rejectedExecution(Runnable r, ThreadPoolExecutor executor) {

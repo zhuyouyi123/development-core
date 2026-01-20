@@ -11,16 +11,16 @@ import java.util.concurrent.FutureTask;
 @Slf4j
 public class CallbackFutureTask<T> extends FutureTask<T> {
 
-    private TaskCallback<T> callback;
+    private final TaskCallback<T> callback;
     private long submitTime = 0L;
     //原始任务， runnable or callable
-    private Object originalTask;
+    private final Object originalTask;
     private long startTime = 0;
     //已重试次数
     private int retriedCount = 0;
 
-    private StickyThreadPoolExecutor stickyThreadPoolExecutor;
-    private ExecutorService executorService;
+    private final StickyThreadPoolExecutor stickyThreadPoolExecutor;
+    private final ExecutorService executorService;
 
     public CallbackFutureTask(Runnable runnable, TaskCallback<T> callback, StickyThreadPoolExecutor stickyThreadPoolExecutor, ExecutorService executorService) {
         super(runnable, null);

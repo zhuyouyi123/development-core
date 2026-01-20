@@ -25,7 +25,7 @@ public class RandomNameGenerator {
     public static void main(String[] args) {
         Set<String> names = generateUniqueNames(10000);
         System.out.println("生成了 " + names.size() + " 个不重复姓名");
-        
+
         // 可选：写入文件
         // writeToFile(names, "names.txt");
     }
@@ -52,7 +52,7 @@ public class RandomNameGenerator {
                 givenName.append(c);
             }
 
-            String fullName = surname + givenName.toString();
+            String fullName = surname + givenName;
             nameSet.add(fullName); // Set 自动去重
         }
 

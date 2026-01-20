@@ -19,8 +19,7 @@ public class MybatisConfig implements BeanPostProcessor {
 
     @Override
     public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
-        if (bean instanceof SqlSessionFactory){
-            SqlSessionFactory sqlSessionFactory = (SqlSessionFactory) bean;
+        if (bean instanceof SqlSessionFactory sqlSessionFactory){
             org.apache.ibatis.session.Configuration configuration = sqlSessionFactory.getConfiguration();
             SqlLoggingInterceptor cryptoInterceptor = new SqlLoggingInterceptor();
             configuration.addInterceptor(cryptoInterceptor);

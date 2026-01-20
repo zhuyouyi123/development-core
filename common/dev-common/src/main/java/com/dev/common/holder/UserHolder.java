@@ -8,8 +8,8 @@ import com.dev.common.pojo.holder.UserInfo;
  */
 public class UserHolder {
 
-    private static ThreadLocal<UserInfo> holder = new ThreadLocal<>();
-    private static ThreadLocal<String> accessTokenHolder = new ThreadLocal<>();
+    private static final ThreadLocal<UserInfo> holder = new ThreadLocal<>();
+    private static final ThreadLocal<String> accessTokenHolder = new ThreadLocal<>();
 
     /**
      * 设置

@@ -13,5 +13,5 @@ public enum MqttClientTypeEnum {
     /**
      * 业务
      */
-    BUSINESS;
+    BUSINESS
 }

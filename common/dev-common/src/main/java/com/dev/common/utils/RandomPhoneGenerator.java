@@ -38,7 +38,7 @@ public class RandomPhoneGenerator {
             for (int i = 0; i < 8; i++) {
                 suffix.append(random.nextInt(10));
             }
-            String phone = prefix + suffix.toString();
+            String phone = prefix + suffix;
             phoneSet.add(phone); // Set 自动去重
         }
 

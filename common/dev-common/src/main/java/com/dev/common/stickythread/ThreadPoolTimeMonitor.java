@@ -16,15 +16,15 @@ public class ThreadPoolTimeMonitor {
     private static final String LS = System.getProperty("line.separator");
 
     // 任务在线程池中等待时间  左开右闭区间
-    private Pair<Long, Long>[] waitMsArray = new Pair[]{Pair.of(0L, 2L), Pair.of(2L, 5L), Pair.of(5L, 10L), Pair.of(10L, 30L), Pair.of(30L, 100L),
+    private Pair[] waitMsArray = new Pair[]{Pair.of(0L, 2L), Pair.of(2L, 5L), Pair.of(5L, 10L), Pair.of(10L, 30L), Pair.of(30L, 100L),
             Pair.of(100L, 500L), Pair.of(500L, 1000L), Pair.of(1000L, 3000L), Pair.of(3000L, 10000L), Pair.of(10000L, Long.MAX_VALUE)};
     // map中用区间的右值做key
-    private Map<Long, AtomicLong> waitCountMap = new ConcurrentHashMap<>();
+    private final Map<Long, AtomicLong> waitCountMap = new ConcurrentHashMap<>();
 
     // 任务执行时间
     private Pair<Long, Long>[] executeMsArray = new Pair[]{Pair.of(0L, 5L), Pair.of(5L, 10L), Pair.of(10L, 20L), Pair.of(20L, 30L), Pair.of(30L, 50L), Pair.of(50L, 100L),
             Pair.of(100L, 300L), Pair.of(300L, 500L), Pair.of(500L, 1000L), Pair.of(1000L, 3000L), Pair.of(3000L, 5000L), Pair.of(5000L, 10000L), Pair.of(10000L, Long.MAX_VALUE)};
-    private Map<Long, AtomicLong> executeCountMap = new ConcurrentHashMap<>();
+    private final Map<Long, AtomicLong> executeCountMap = new ConcurrentHashMap<>();
 
     /**
      * 等待时间占任务执行总时间的比例，超过该比例输出提示
@@ -32,9 +32,9 @@ public class ThreadPoolTimeMonitor {
      */
     private double waitPercentThreshold = 0.1d;
 
-    private AtomicLong totalCount = new AtomicLong();
-    private AtomicLong totalExecuteTime = new AtomicLong();
-    private AtomicLong totalWaitTime = new AtomicLong();
+    private final AtomicLong totalCount = new AtomicLong();
+    private final AtomicLong totalExecuteTime = new AtomicLong();
+    private final AtomicLong totalWaitTime = new AtomicLong();
 
     private long startTime = 0L;
 

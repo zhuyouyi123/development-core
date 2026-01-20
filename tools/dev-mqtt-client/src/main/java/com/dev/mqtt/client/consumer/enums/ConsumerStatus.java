@@ -17,5 +17,5 @@ public enum ConsumerStatus {
     /**
      * 已经Shutdown
      */
-    SHUTDOWN_ALREADY;
+    SHUTDOWN_ALREADY
 }

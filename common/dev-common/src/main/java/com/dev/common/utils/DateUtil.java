@@ -53,7 +53,7 @@ public class DateUtil {
     /**
      * 存放不同的日期模板格式的sdf的Map
      */
-    private static Map<String, ThreadLocal<SimpleDateFormat>> sdfMap = new HashMap<>();
+    private static final Map<String, ThreadLocal<SimpleDateFormat>> sdfMap = new HashMap<>();
 
     /**
      * 返回一个ThreadLocal的sdf,每个线程只会new一次sdf
@@ -423,7 +423,6 @@ public class DateUtil {
      */
     public static long getDiffTime(String startTime, String endTime) throws Exception {
         long diffTime = DateUtil.dateToStamp(endTime) - DateUtil.dateToStamp(startTime);
-        ;
         if (diffTime < 0) {
             throw new RuntimeException("参数输入有误");
         }

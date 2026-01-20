@@ -9,7 +9,6 @@ import com.dev.common.exception.IBusinessExceptionBuilder;
  * 通用错误
  *
  * @author zhuyouyi
- * @date 2022年02月24日
  */
 public enum CommonError implements IBusinessExceptionBuilder {
 
@@ -148,8 +147,6 @@ public enum CommonError implements IBusinessExceptionBuilder {
             return BusinessException.of(ErrorConstants.BASE_COMMON + 20, "记录已存在", formatArgs);
         }
     },
-
-    ;
 
 
 }

@@ -61,8 +61,7 @@ public class RequestBeforeAspect {
             }
 
             // 处理 RequestBody 分页信息
-            if (arg instanceof BasePageDTO) {
-                BasePageDTO dto = (BasePageDTO) arg;
+            if (arg instanceof BasePageDTO dto) {
                 if (null == dto.getPageNum()) {
                     dto.setPageNum(WebConstants.DEFAULT_PAGE_NUM);
                 }

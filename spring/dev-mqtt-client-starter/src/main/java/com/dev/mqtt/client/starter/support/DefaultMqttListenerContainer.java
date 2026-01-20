@@ -64,7 +64,7 @@ public class DefaultMqttListenerContainer implements MqttListenerContainer, Init
         if (Objects.nonNull(consumer)) {
             consumer.shutdown();
         }
-        log.info("container destroyed, {}", this.toString());
+        log.info("container destroyed, {}", this);
     }
 
     @Override
@@ -75,13 +75,13 @@ public class DefaultMqttListenerContainer implements MqttListenerContainer, Init
     @Override
     public void start() {
         if (this.isRunning()) {
-            throw new IllegalStateException("container already running. " + this.toString());
+            throw new IllegalStateException("container already running. " + this);
         }
 
         consumer.start();
         this.setRunning(true);
 
-        log.info("running container: {}", this.toString());
+        log.info("running container: {}", this);
     }
 
     @Override

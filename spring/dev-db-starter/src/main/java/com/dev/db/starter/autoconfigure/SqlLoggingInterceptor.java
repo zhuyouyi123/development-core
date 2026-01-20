@@ -22,8 +22,6 @@ import java.util.Properties;
 })
 public class SqlLoggingInterceptor implements Interceptor {
 
-    private static String DB_TYPE = "";
-
     @Override
     public Object intercept(Invocation invocation) throws Throwable {
         setDbType();
